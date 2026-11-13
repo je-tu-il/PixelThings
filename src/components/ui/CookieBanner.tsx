@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Cookie } from 'lucide-react';
 import { sounds } from '../../utils/soundEffects';
 
@@ -7,14 +7,13 @@ interface CookieBannerProps {
 }
 
 export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenCookiesPolicy }) => {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const consent = localStorage.getItem('pixelthings_cookie_consent');
-    if (!consent) {
-      setVisible(true);
+  const [visible, setVisible] = useState(() => {
+    try {
+      return !localStorage.getItem('pixelthings_cookie_consent');
+    } catch {
+      return false;
     }
-  }, []);
+  });
 
   const handleAccept = () => {
     sounds.playClick();

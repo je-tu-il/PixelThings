@@ -34,8 +34,10 @@ export const PixelThingsScene: React.FC<PixelThingsSceneProps> = ({
   const wireframeRef = useRef(isWireframe);
   const autoRotateRef = useRef(autoRotate);
 
-  wireframeRef.current = isWireframe;
-  autoRotateRef.current = autoRotate;
+  useEffect(() => {
+    wireframeRef.current = isWireframe;
+    autoRotateRef.current = autoRotate;
+  }, [isWireframe, autoRotate]);
 
   useEffect(() => {
     if (!canvasRef.current || !containerRef.current) return;
