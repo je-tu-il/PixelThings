@@ -12,7 +12,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenVideo }) => {
   const { content } = useContent();
 
   return (
-    <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden border-b border-slate-800/80">
+    <section className="pixel-hero relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden border-b border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
@@ -20,7 +20,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenVideo }) => {
           <div className="lg:col-span-6 space-y-6 z-10">
             
             {/* Top Meta Line: Status & Delay Promise */}
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-md border border-slate-800 bg-[#0a0e1a]/80 text-xs font-mono text-slate-300">
+            <div className="inline-flex flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-md border border-slate-800 bg-[#0a0e1a]/80 text-xs font-mono text-slate-300">
               <span className="w-2 h-2 rounded-full bg-teal-400"></span>
               <span className="text-teal-300 font-semibold">{content.general.holdingName}</span>
               <span className="text-slate-600">/</span>
@@ -41,7 +41,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenVideo }) => {
             </p>
 
             {/* Core Pillars Quick Indicators */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 pb-2">
+            <div className="pixel-hero-metrics grid gap-2 pt-1 pb-2">
               <div className="p-2.5 rounded border border-slate-800 bg-slate-900/40">
                 <div className="text-[11px] font-mono text-slate-400 uppercase">Physique</div>
                 <div className="text-sm font-semibold text-sky-400 flex items-center gap-1.5 mt-0.5">
